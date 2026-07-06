@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años · Nombre de la Quinceañera</title>
+<meta name="description" content="Acompáñanos a celebrar mis XV años · 7 de agosto, 2026">
+
+<!-- TULIP: Meta tags para vista previa en WhatsApp / redes sociales. Reemplazar url de imagen por una foto real 1200x630px antes de publicar. -->
+<meta property="og:title" content="XV Años de [Nombre] 🌙✨">
+<meta property="og:description" content="Una noche entre luciérnagas y jardines. ¡Te esperamos!">
+<meta property="og:image" content="portada.jpg">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TULIP DIGITAL EVENTS — Plantilla "Jardín Nocturno"
+   Paleta: esmeralda profundo + oro champán + rosa empolvado
+   ============================================================ */
+:root{
+  --emerald-deep:#0f3d2e;
+  --ink:#0a0f0c;
+  --gold:#d4af7a;
+  --gold-soft:#e8cfa0;
+  --blush:#e8b4b8;
+  --ivory:#f7f3ea;
+  --sage:#8fa893;
+  --font-display:'Cormorant Garamond', serif;
+  --font-body:'Jost', sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--ivory);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+h1,h2,h3,.serif{font-family:var(--font-display);}
+img{max-width:100%; display:block;}
+a{color:inherit;}
+.section{padding:100px 24px; position:relative;}
+.section-dark{background:var(--emerald-deep); color:var(--ivory);}
+.eyebrow{
+  font-size:0.72rem; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--gold); font-weight:500; display:block; margin-bottom:14px;
+}
+.section-title{font-size:clamp(2.1rem,5vw,3.4rem); font-weight:600; margin-bottom:20px; line-height:1.1;}
+.section-sub{max-width:620px; margin:0 auto 50px; font-weight:300; opacity:0.85; line-height:1.7;}
+.center{text-align:center; max-width:900px; margin-left:auto; margin-right:auto;}
+.btn{
+  display:inline-block; padding:16px 36px; border:1px solid var(--gold);
+  color:var(--gold); text-decoration:none; letter-spacing:0.12em; text-transform:uppercase;
+  font-size:0.75rem; font-weight:500; border-radius:2px; background:transparent; cursor:pointer;
+  transition:all .35s ease;
+}
+.btn:hover{background:var(--gold); color:var(--ink);}
+.btn-solid{background:var(--gold); color:var(--ink);}
+.btn-solid:hover{background:var(--gold-soft);}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+/* ---------- Loader ---------- */
+#loader{
+  position:fixed; inset:0; background:var(--ink); z-index:9999;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#loader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+.loader-moon{width:46px; height:46px; border-radius:50%; background:var(--gold); box-shadow:0 0 40px var(--gold); animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1); opacity:1;} 50%{transform:scale(1.15); opacity:.6;}}
+.loader-text{font-family:var(--font-display); font-style:italic; color:var(--ivory); letter-spacing:0.05em; font-size:0.9rem;}
+
+/* ---------- Fireflies canvas (global signature layer) ---------- */
+#fireflies{position:fixed; inset:0; pointer-events:none; z-index:2; mix-blend-mode:screen;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative; min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  background:radial-gradient(circle at 50% 20%, #17513d 0%, var(--emerald-deep) 55%, var(--ink) 100%);
+  color:var(--ivory); padding:40px 24px; overflow:hidden;
+}
+.hero-guest{font-size:0.85rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blush); margin-bottom:22px; opacity:0; animation:fadeUp 1.2s ease .3s forwards;}
+.hero-kicker{font-size:0.8rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; opacity:0; animation:fadeUp 1.2s ease .5s forwards;}
+.hero-title{font-size:clamp(3rem,10vw,6.5rem); font-style:italic; font-weight:600; line-height:0.95; opacity:0; animation:fadeUp 1.2s ease .7s forwards;}
+.hero-date{margin-top:26px; font-size:1rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0; animation:fadeUp 1.2s ease .9s forwards;}
+.hero-date b{color:var(--gold);}
+.hero-scroll{position:absolute; bottom:36px; font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase; opacity:0; animation:fadeUp 1.2s ease 1.3s forwards, bob 2.4s ease-in-out 2.5s infinite;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);}}
+@keyframes bob{0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);}}
+
+/* ---------- Lang toggle ---------- */
+#langToggle{
+  position:fixed; top:18px; right:18px; z-index:40; background:rgba(10,15,12,0.55);
+  color:var(--ivory); border:1px solid var(--gold); border-radius:20px; padding:7px 16px;
+  font-family:var(--font-body); font-size:0.72rem; letter-spacing:0.1em; cursor:pointer; backdrop-filter:blur(4px);
+}
+
+/* ---------- Floating quick nav ---------- */
+#quickNav{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:40;
+  background:rgba(10,15,12,0.75); backdrop-filter:blur(6px); border:1px solid rgba(212,175,122,0.35);
+  border-radius:30px; padding:8px 10px; display:flex; gap:4px;
+}
+#quickNav a{width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; color:var(--gold-soft); font-size:1rem; text-decoration:none; transition:background .25s;}
+#quickNav a:hover{background:rgba(212,175,122,0.2);}
+
+/* ---------- Mensaje ---------- */
+.quote{font-family:var(--font-display); font-style:italic; font-size:clamp(1.4rem,3vw,2rem); line-height:1.5; max-width:750px; margin:0 auto;}
+.quote-sign{margin-top:24px; font-family:var(--font-body); font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--sage);}
+
+/* ---------- Countdown + Moon phase (SIGNATURE ELEMENT) ---------- */
+.countdown-wrap{display:flex; flex-direction:column; align-items:center; gap:40px;}
+.moon-stage{position:relative; width:150px; height:150px;}
+.moon-glow{position:absolute; inset:-30px; border-radius:50%; background:radial-gradient(circle, rgba(212,175,122,0.35), transparent 70%); filter:blur(4px);}
+.moon-disc{width:150px; height:150px; border-radius:50%; background:#1c2b23; position:relative; overflow:hidden; box-shadow:inset 0 0 30px rgba(0,0,0,0.5), 0 0 25px rgba(212,175,122,0.3);}
+.moon-fill{position:absolute; top:0; left:0; height:100%; background:linear-gradient(90deg, var(--gold-soft), var(--gold)); width:0%; transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+.moon-caption{font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); text-align:center;}
+.countdown-grid{display:flex; gap:28px; flex-wrap:wrap; justify-content:center;}
+.countdown-item{min-width:80px;}
+.countdown-num{font-family:var(--font-display); font-size:2.8rem; font-weight:600; color:var(--gold);}
+.countdown-label{font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; opacity:0.75; margin-top:4px;}
+
+/* ---------- Timeline ---------- */
+.timeline{max-width:640px; margin:0 auto; position:relative; padding-left:36px;}
+.timeline::before{content:''; position:absolute; left:9px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--gold), transparent);}
+.tl-item{position:relative; padding-bottom:46px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute; left:-36px; top:2px; width:19px; height:19px; border-radius:50%; background:var(--emerald-deep); border:2px solid var(--gold);}
+.tl-time{font-family:var(--font-display); font-style:italic; font-size:1.5rem; color:var(--gold);}
+.tl-title{font-weight:500; letter-spacing:0.05em; text-transform:uppercase; font-size:0.85rem; margin:4px 0 6px;}
+.tl-desc{font-size:0.9rem; opacity:0.75; font-weight:300;}
+
+/* ---------- Padrinos ---------- */
+.padrinos-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; max-width:900px; margin:0 auto;}
+.padrino-card{padding:30px 20px; border:1px solid rgba(212,175,122,0.3); border-radius:4px; text-align:center;}
+.padrino-role{font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:10px;}
+.padrino-name{font-family:var(--font-display); font-size:1.4rem; font-style:italic;}
+
+/* ---------- Dress code ---------- */
+.dress-wrap{display:flex; flex-wrap:wrap; gap:50px; justify-content:center; align-items:flex-start;}
+.dress-info{max-width:360px; text-align:left;}
+.dress-info p{font-weight:300; line-height:1.8; opacity:0.9; margin-bottom:14px;}
+.palette{display:flex; gap:14px;}
+.swatch{width:52px; height:52px; border-radius:50%; border:2px solid var(--ivory); box-shadow:0 4px 14px rgba(0,0,0,0.35);}
+.avoid{border:1px dashed rgba(232,180,184,0.7); padding:14px 18px; border-radius:4px; font-size:0.85rem; color:var(--blush);}
+
+/* ---------- Gallery / Lightbox ---------- */
+.gallery-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; max-width:1000px; margin:0 auto;}
+.g-item{aspect-ratio:1; border-radius:4px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.6); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; position:relative; overflow:hidden; transition:transform .35s;}
+.g-item:hover{transform:scale(1.03);}
+.g-item img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+#lightbox{position:fixed; inset:0; background:rgba(10,15,12,0.94); z-index:200; display:none; align-items:center; justify-content:center; flex-direction:column; gap:20px;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:90vw; max-height:75vh; border-radius:4px;}
+.lb-close, .lb-nav{background:none; border:1px solid var(--gold); color:var(--gold); width:44px; height:44px; border-radius:50%; cursor:pointer; font-size:1.1rem;}
+.lb-close{position:absolute; top:24px; right:24px;}
+.lb-controls{display:flex; gap:24px;}
+
+/* ---------- Regalos (flip card) ---------- */
+.gift-wrap{display:flex; flex-wrap:wrap; gap:24px; justify-content:center;}
+.flip-card{width:260px; height:170px; perspective:1200px;}
+.flip-inner{position:relative; width:100%; height:100%; transition:transform .7s; transform-style:preserve-3d;}
+.flip-card:hover .flip-inner, .flip-card:focus-within .flip-inner{transform:rotateY(180deg);}
+.flip-front, .flip-back{position:absolute; inset:0; backface-visibility:hidden; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;}
+.flip-front{background:linear-gradient(145deg,#123c2e,#0a2119); border:1px solid var(--gold);}
+.flip-back{background:var(--gold); color:var(--ink); transform:rotateY(180deg);}
+.flip-front .serif{font-size:1.3rem; color:var(--gold);}
+.flip-back p{font-size:0.78rem; margin-top:6px; font-weight:400;}
+
+/* ---------- RSVP (letter) ---------- */
+.rsvp-wrap{display:flex; justify-content:center;}
+.envelope{position:relative; width:min(90vw,420px); cursor:pointer;}
+.env-back{background:#0e2e23; border:1px solid var(--gold); border-radius:6px; height:230px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+.env-flap{position:absolute; top:0; left:0; width:100%; height:100%; background:#153f30; clip-path:polygon(0 0,50% 55%,100% 0); border-bottom:1px solid rgba(212,175,122,0.4); transform-origin:top; transition:transform .8s ease;}
+.envelope.open .env-flap{transform:rotateX(180deg);}
+.env-hint{color:var(--gold); font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase; z-index:1;}
+.env-letter{position:absolute; left:6%; right:6%; bottom:-90%; background:var(--ivory); color:var(--ink); border-radius:4px; padding:26px 22px; transition:bottom .8s ease .1s; box-shadow:0 20px 40px rgba(0,0,0,0.4);}
+.envelope.open .env-letter{bottom:6%;}
+.form-row{display:flex; flex-direction:column; gap:6px; margin-bottom:14px; text-align:left;}
+.form-row label{font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.7;}
+.form-row input, .form-row select{padding:10px 12px; border:1px solid #ccc; border-radius:3px; font-family:var(--font-body); font-size:0.9rem;}
+#rsvpMsg{margin-top:12px; font-size:0.85rem;}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:680px; margin:0 auto;}
+.faq-item{border-bottom:1px solid rgba(212,175,122,0.25);}
+.faq-q{width:100%; text-align:left; background:none; border:none; color:inherit; font-family:var(--font-body); font-size:1rem; padding:20px 4px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .4s ease; font-weight:300; opacity:0.8; font-size:0.9rem; padding:0 4px;}
+.faq-item.open .faq-a{max-height:200px; padding-bottom:20px;}
+.faq-plus{transition:transform .3s;}
+.faq-item.open .faq-plus{transform:rotate(45deg);}
+
+/* ---------- Music toggle ---------- */
+#musicToggle{
+  position:fixed; bottom:78px; right:18px; z-index:40; width:46px; height:46px; border-radius:50%;
+  background:var(--emerald-deep); border:1px solid var(--gold); color:var(--gold); cursor:pointer; font-size:1.1rem;
+}
+
+/* ---------- Confetti ---------- */
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:300;}
+
+footer{background:var(--ink); color:var(--sage); text-align:center; padding:40px 24px; font-size:0.75rem; letter-spacing:0.08em;}
+footer b{color:var(--gold);}
+
+@media(max-width:600px){
+  .section{padding:70px 20px;}
+  .countdown-grid{gap:16px;}
+  .countdown-num{font-size:2.1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOADER ================= -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-moon"></div>
+  <div class="loader-text">preparando el jardín…</div>
+</div>
+
+<!-- ================= FIREFLIES CANVAS (global) ================= -->
+<canvas id="fireflies"></canvas>
+
+<button id="langToggle" aria-label="Cambiar idioma / Switch language">ES / EN</button>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <!-- TULIP: nombre del invitado se toma de ?para=Nombre en la URL, si no existe se oculta esta línea -->
+  <p class="hero-guest" id="guestLine" style="display:none;"></p>
+  <span class="hero-kicker" data-es="Mis quince años" data-en="My fifteenth birthday">Mis quince años</span>
+  <h1 class="hero-title serif">Isabella</h1>
+  <p class="hero-date"><b>7</b> de agosto, 2026 · Tijuana, B.C.</p>
+  <span class="hero-scroll" data-es="desliza ↓" data-en="scroll ↓">desliza ↓</span>
+</header>
+
+<!-- ================= MENSAJE ================= -->
+<section class="section center" id="mensaje">
+  <span class="eyebrow" data-es="Una noche especial" data-en="A special evening">Una noche especial</span>
+  <p class="quote" data-es="“Hoy florece un nuevo capítulo. Gracias por ser parte del jardín que me ha visto crecer — los espero para celebrar juntos bajo la luna.”" data-en="“Today a new chapter blooms. Thank you for being part of the garden that watched me grow — I hope you'll join me under the moon.”">
+    “Hoy florece un nuevo capítulo. Gracias por ser parte del jardín que me ha visto crecer — los espero para celebrar juntos bajo la luna.”
+  </p>
+  <p class="quote-sign">— Isabella</p>
+</section>
+
+<!-- ================= COUNTDOWN + LUNA ================= -->
+<section class="section section-dark center" id="cuenta">
+  <span class="eyebrow" data-es="Faltan" data-en="Counting down">Faltan</span>
+  <h2 class="section-title serif" data-es="para la celebración" data-en="until the celebration">para la celebración</h2>
+  <div class="countdown-wrap">
+    <div class="moon-stage" aria-hidden="true">
+      <div class="moon-glow"></div>
+      <div class="moon-disc"><div class="moon-fill" id="moonFill"></div></div>
+    </div>
+    <p class="moon-caption" data-es="la luna crecerá hasta la noche del evento" data-en="the moon grows full on the night of the event">la luna crecerá hasta la noche del evento</p>
+    <div class="countdown-grid" id="countdown">
+      <div class="countdown-item"><div class="countdown-num" id="cd-d">00</div><div class="countdown-label" data-es="días" data-en="days">días</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-h">00</div><div class="countdown-label" data-es="horas" data-en="hours">horas</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-m">00</div><div class="countdown-label" data-es="min" data-en="min">min</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-s">00</div><div class="countdown-label" data-es="seg" data-en="sec">seg</div></div>
+    </div>
+    <a class="btn" id="calendarBtn" href="#" data-es="Agregar al calendario" data-en="Add to calendar">Agregar al calendario</a>
+  </div>
+</section>
+
+<!-- ================= ITINERARIO ================= -->
+<section class="section center" id="itinerario">
+  <span class="eyebrow" data-es="Cronograma" data-en="Schedule">Cronograma</span>
+  <h2 class="section-title serif" data-es="Así se vivirá la noche" data-en="How the night unfolds">Así se vivirá la noche</h2>
+  <div class="timeline">
+    <div class="tl-item"><span class="tl-dot"></span><div class="tl-time">5:00 pm</div><div class="tl-title" data-es="Misa de acción de gracias" data-en="Thanksgiving mass">Misa de acción de gracias</div><div class="tl-desc" data-es="Parroquia San Rafael" data-en="San Rafael Parish">Parroquia San Rafael</div></div>
+    <div class="tl-item"><span class="tl-dot"></span><div class="tl-time">7:00 pm</div><div class="tl-title" data-es="Recepción" data-en="Reception">Recepción</div><div class="tl-desc" data-es="Jardín Los Encinos" data-en="Los Encinos Garden">Jardín Los Encinos</div></div>
+    <div class="tl-item"><span class="tl-dot"></span><div class="tl-time">8:00 pm</div><div class="tl-title" data-es="Vals" data-en="Waltz">Vals</div><div class="tl-desc" data-es="Presentación y cambio de zapatillas" data-en="Presentation and shoe ceremony">Presentación y cambio de zapatillas</div></div>
+    <div class="tl-item"><span class="tl-dot"></span><div class="tl-time">8:30 pm</div><div class="tl-title" data-es="Brindis" data-en="Toast">Brindis</div><div class="tl-desc" data-es="Palabras de la familia" data-en="Words from the family">Palabras de la familia</div></div>
+    <div class="tl-item"><span class="tl-dot"></span><div class="tl-time">9:00 pm</div><div class="tl-title" data-es="Cena y fiesta" data-en="Dinner & party">Cena y fiesta</div><div class="tl-desc" data-es="Barra libre, DJ y pista abierta" data-en="Open bar, DJ and dance floor">Barra libre, DJ y pista abierta</div></div>
+  </div>
+</section>
+
+<!-- ================= PADRINOS ================= -->
+<section class="section section-dark center" id="padrinos">
+  <span class="eyebrow" data-es="Con cariño" data-en="With love">Con cariño</span>
+  <h2 class="section-title serif" data-es="Padrinos y madrinas" data-en="Sponsors">Padrinos y madrinas</h2>
+  <div class="padrinos-grid">
+    <div class="padrino-card"><div class="padrino-role" data-es="Padrinos de honor" data-en="Godparents">Padrinos de honor</div><div class="padrino-name serif">Laura &amp; Roberto</div></div>
+    <div class="padrino-card"><div class="padrino-role" data-es="Padrinos de vals" data-en="Waltz sponsors">Padrinos de vals</div><div class="padrino-name serif">Daniela &amp; Iván</div></div>
+    <div class="padrino-card"><div class="padrino-role" data-es="Padrinos de recuerdos" data-en="Keepsake sponsors">Padrinos de recuerdos</div><div class="padrino-name serif">Marisol &amp; Édgar</div></div>
+    <div class="padrino-card"><div class="padrino-role" data-es="Padrinos de música" data-en="Music sponsors">Padrinos de música</div><div class="padrino-name serif">Familia Torres</div></div>
+  </div>
+</section>
+
+<!-- ================= DRESS CODE ================= -->
+<section class="section center" id="vestimenta">
+  <span class="eyebrow" data-es="Etiqueta" data-en="Dress code">Etiqueta</span>
+  <h2 class="section-title serif" data-es="Código de vestimenta" data-en="What to wear">Código de vestimenta</h2>
+  <div class="dress-wrap">
+    <div class="dress-info">
+      <p data-es="Etiqueta formal, libre de colores. Elige tonos que armonicen con nuestro jardín nocturno:" data-en="Formal dress, free color palette. Choose tones that echo our night garden:">Etiqueta formal, libre de colores. Elige tonos que armonicen con nuestro jardín nocturno:</p>
+      <div class="palette" role="img" aria-label="Paleta sugerida: esmeralda, oro, rosa empolvado, marfil">
+        <span class="swatch" style="background:#0f3d2e"></span>
+        <span class="swatch" style="background:#d4af7a"></span>
+        <span class="swatch" style="background:#e8b4b8"></span>
+        <span class="swatch" style="background:#f7f3ea"></span>
+      </div>
+    </div>
+    <div class="avoid" data-es="Por favor evitar el color blanco, reservado para la quinceañera." data-en="Please avoid white, reserved for the birthday girl.">Por favor evitar el color blanco, reservado para la quinceañera.</div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section class="section section-dark center" id="galeria">
+  <span class="eyebrow" data-es="Momentos" data-en="Moments">Momentos</span>
+  <h2 class="section-title serif" data-es="Galería" data-en="Gallery">Galería</h2>
+  <!-- TULIP: reemplazar cada .g-item con <img src="foto1.jpg" alt="..."> — se dejan 10 placeholders -->
+  <div class="gallery-grid" id="galleryGrid">
+  </div>
+</section>
+<div id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-controls">
+    <button class="lb-nav" id="lbPrev" aria-label="Anterior">‹</button>
+    <button class="lb-nav" id="lbNext" aria-label="Siguiente">›</button>
+  </div>
+</div>
+
+<!-- ================= REGALOS ================= -->
+<section class="section center" id="regalos">
+  <span class="eyebrow" data-es="Mesa de regalos" data-en="Gift registry">Mesa de regalos</span>
+  <h2 class="section-title serif" data-es="Tu presencia es mi regalo" data-en="Your presence is my gift">Tu presencia es mi regalo</h2>
+  <p class="section-sub" data-es="Pero si deseas obsequiarme algo, aquí unas opciones:" data-en="But if you'd like to spoil me a little, here are some options:">Pero si deseas obsequiarme algo, aquí unas opciones:</p>
+  <div class="gift-wrap">
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="serif">Sobre / Efectivo</span></div>
+        <div class="flip-back"><strong>Lluvia de sobres</strong><p data-es="Habrá un buzón especial en la recepción." data-en="A special mailbox will be at the reception.">Habrá un buzón especial en la recepción.</p></div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="serif">Transferencia</span></div>
+        <div class="flip-back"><strong>SPEI</strong><p>CLABE: 0000 0000 0000 0000<br>Banco XXXX</p></div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front"><span class="serif">PayPal</span></div>
+        <div class="flip-back"><strong>paypal.me/isabellaxv</strong><p data-es="Escanea o visita el enlace" data-en="Scan or visit the link">Escanea o visita el enlace</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RSVP ================= -->
+<section class="section section-dark center" id="confirmar">
+  <span class="eyebrow" data-es="Confirmación" data-en="RSVP">Confirmación</span>
+  <h2 class="section-title serif" data-es="Confirma tu asistencia" data-en="Confirm your attendance">Confirma tu asistencia</h2>
+  <p class="section-sub" data-es="Abre el sobre y cuéntanos si nos acompañarás." data-en="Open the envelope and let us know if you'll join us.">Abre el sobre y cuéntanos si nos acompañarás.</p>
+  <div class="rsvp-wrap">
+    <div class="envelope" id="envelope">
+      <div class="env-back">
+        <span class="env-hint" data-es="toca para abrir ✉" data-en="tap to open ✉">toca para abrir ✉</span>
+        <div class="env-flap"></div>
+      </div>
+      <form class="env-letter" id="rsvpForm">
+        <div class="form-row">
+          <label data-es="Nombre completo" data-en="Full name">Nombre completo</label>
+          <input type="text" name="nombre" required>
+        </div>
+        <div class="form-row">
+          <label data-es="¿Asistirás?" data-en="Will you attend?">¿Asistirás?</label>
+          <select name="asistencia">
+            <option data-es="Sí, ahí estaré" data-en="Yes, I'll be there">Sí, ahí estaré</option>
+            <option data-es="No podré asistir" data-en="I can't make it">No podré asistir</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label data-es="Número de acompañantes" data-en="Number of guests">Número de acompañantes</label>
+          <input type="number" name="acompanantes" min="0" value="0">
+        </div>
+        <button type="submit" class="btn btn-solid" data-es="Enviar confirmación" data-en="Send RSVP">Enviar confirmación</button>
+        <p id="rsvpMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section center" id="faq">
+  <span class="eyebrow">FAQ</span>
+  <h2 class="section-title serif" data-es="Preguntas frecuentes" data-en="Frequently asked questions">Preguntas frecuentes</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <button class="faq-q"><span data-es="¿Puedo llevar niños?" data-en="Can I bring kids?">¿Puedo llevar niños?</span><span class="faq-plus">+</span></button>
+      <div class="faq-a" data-es="Será una noche pensada para adultos, agradecemos tu comprensión." data-en="This will be an adults-only evening, thank you for understanding.">Será una noche pensada para adultos, agradecemos tu comprensión.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span data-es="¿Hay estacionamiento?" data-en="Is there parking?">¿Hay estacionamiento?</span><span class="faq-plus">+</span></button>
+      <div class="faq-a" data-es="Sí, el salón cuenta con valet parking sin costo." data-en="Yes, the venue offers complimentary valet parking.">Sí, el salón cuenta con valet parking sin costo.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span data-es="¿Cuál es la fecha límite para confirmar?" data-en="What's the RSVP deadline?">¿Cuál es la fecha límite para confirmar?</span><span class="faq-plus">+</span></button>
+      <div class="faq-a" data-es="Agradecemos confirmar antes del 20 de julio, 2026." data-en="Please confirm before July 20, 2026.">Agradecemos confirmar antes del 20 de julio, 2026.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-es="Con todo mi cariño, Isabella 🌙" data-en="With all my love, Isabella 🌙">Con todo mi cariño, Isabella 🌙</p>
+  <p style="margin-top:8px;">Diseño por <b>Tulip Digital Events</b></p>
+</footer>
+
+<!-- ================= FLOATING UI ================= -->
+<nav id="quickNav" aria-label="Navegación rápida">
+  <a href="#inicio" title="Inicio">🏠</a>
+  <a href="#cuenta" title="Cuenta regresiva">⏳</a>
+  <a href="#itinerario" title="Itinerario">🕰</a>
+  <a href="#galeria" title="Galería">📷</a>
+  <a href="#confirmar" title="RSVP">💌</a>
+</nav>
+<button id="musicToggle" aria-label="Reproducir música" aria-pressed="false">♪</button>
+<div id="confetti"></div>
+
+<!-- TULIP: reproductor de audio oculto vía YouTube (solo audio). Reemplazar VIDEO_ID -->
+<div style="position:absolute; width:0; height:0; overflow:hidden;">
+  <iframe id="ytAudio" width="1" height="1" src="https://www.youtube.com/embed/VIDEO_ID?enablejsapi=1&autoplay=0&loop=1&playlist=VIDEO_ID" allow="autoplay" title="música de fondo"></iframe>
+</div>
+
+<script>
+/* ============================================================
+   TULIP DIGITAL EVENTS — Jardín Nocturno · script.js (inline)
+   ============================================================ */
+(function(){
+  "use strict";
+
+  /* ---------- Loader ---------- */
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('loader').classList.add('hide'); }, 900);
+  });
+
+  /* ---------- Personalización por invitado (?para=Nombre) ---------- */
+  var params = new URLSearchParams(window.location.search);
+  var guest = params.get('para') || params.get('to');
+  if(guest){
+    var g = document.getElementById('guestLine');
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    g.textContent = (lang === 'en' ? 'Dear ' : 'Estimado(a) ') + decodeURIComponent(guest);
+    g.style.display = 'block';
+  }
+
+  /* ---------- Bilingüe ES/EN ---------- */
+  var currentLang = 'es';
+  document.getElementById('langToggle').addEventListener('click', function(){
+    currentLang = currentLang === 'es' ? 'en' : 'es';
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-es]').forEach(function(el){
+      el.textContent = el.getAttribute('data-' + currentLang);
+    });
+    this.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
+  });
+
+  /* ---------- Fireflies canvas ---------- */
+  var canvas = document.getElementById('fireflies');
+  var ctx = canvas.getContext('2d');
+  var flies = [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){ canvas.width = window.innerWidth; canvas.height = document.body.scrollHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function initFlies(){
+    var count = reduceMotion ? 0 : 45;
+    for(var i=0;i<count;i++){
+      flies.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.8+0.6,
+        speedX: (Math.random()-0.5)*0.3,
+        speedY: (Math.random()-0.5)*0.3,
+        phase: Math.random()*Math.PI*2
+      });
+    }
+  }
+  initFlies();
+
+  function animateFlies(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    var t = Date.now()*0.002;
+    flies.forEach(function(f){
+      f.x += f.speedX; f.y += f.speedY;
+      if(f.x<0) f.x=canvas.width; if(f.x>canvas.width) f.x=0;
+      if(f.y<0) f.y=canvas.height; if(f.y>canvas.height) f.y=0;
+      var glow = (Math.sin(t+f.phase)+1)/2;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r+glow*1.5, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(212,175,122,' + (0.15+glow*0.6) + ')';
+      ctx.fill();
+    });
+    requestAnimationFrame(animateFlies);
+  }
+  if(!reduceMotion) animateFlies();
+
+  /* ---------- Countdown + luna ---------- */
+  var eventDate = new Date('2026-08-07T17:00:00-07:00').getTime();
+  var startTracking = Date.now();
+  var totalWindow = eventDate - new Date('2026-01-01T00:00:00-07:00').getTime();
+
+  function tick(){
+    var now = Date.now();
+    var diff = eventDate - now;
+    if(diff < 0) diff = 0;
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor((diff%86400000)/3600000);
+    var m = Math.floor((diff%3600000)/60000);
+    var s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+
+    var elapsedRatio = 1 - Math.min(Math.max(diff/totalWindow,0),1);
+    document.getElementById('moonFill').style.width = (elapsedRatio*100).toFixed(1) + '%';
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Agregar a calendario (Google Calendar link) ---------- */
+  document.getElementById('calendarBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    var start = '20260807T170000';
+    var end = '20260807T230000';
+    var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+Isabella&dates=' + start + '/' + end + '&location=Tijuana%2C+B.C.&details=Los+esperamos+en+mis+XV+a%C3%B1os';
+    window.open(url, '_blank');
+  });
+
+  /* ---------- Acordeón FAQ ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      this.parentElement.classList.toggle('open');
+    });
+  });
+
+  /* ---------- Galería + Lightbox ---------- */
+  /* TULIP: Sustituir por <img src="fotoN.jpg" alt="Foto N"> reales del cliente */
+  var galleryData = [];
+  for(var i=1;i<=10;i++){ galleryData.push('Foto ' + i); }
+  var grid = document.getElementById('galleryGrid');
+  var hues = ['#123c2e','#0e2e23','#1c2b23','#2a4a3a','#154234'];
+  galleryData.forEach(function(label, idx){
+    var div = document.createElement('div');
+    div.className = 'g-item';
+    div.style.background = hues[idx % hues.length];
+    div.textContent = label;
+    div.setAttribute('data-index', idx);
+    div.setAttribute('tabindex','0');
+    div.setAttribute('role','button');
+    div.setAttribute('aria-label','Abrir ' + label);
+    grid.appendChild(div);
+  });
+
+  var lightbox = document.getElementById('lightbox');
+  var lbImgHolder = document.getElementById('lbImg');
+  var currentIndex = 0;
+
+  function openLightbox(idx){
+    currentIndex = idx;
+    lbImgHolder.style.display='none'; // TULIP: al usar fotos reales, mostrar <img> con src real aquí
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden','false');
+  }
+  document.querySelectorAll('.g-item').forEach(function(item){
+    item.addEventListener('click', function(){ openLightbox(parseInt(this.getAttribute('data-index'))); });
+    item.addEventListener('keypress', function(e){ if(e.key==='Enter') openLightbox(parseInt(this.getAttribute('data-index'))); });
+  });
+  document.getElementById('lbClose').addEventListener('click', function(){ lightbox.classList.remove('open'); });
+  document.getElementById('lbPrev').addEventListener('click', function(){ currentIndex = (currentIndex-1+galleryData.length)%galleryData.length; });
+  document.getElementById('lbNext').addEventListener('click', function(){ currentIndex = (currentIndex+1)%galleryData.length; });
+  document.addEventListener('keydown', function(e){
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key==='Escape') lightbox.classList.remove('open');
+  });
+
+  /* ---------- Sobre RSVP ---------- */
+  var envelope = document.getElementById('envelope');
+  envelope.querySelector('.env-back').addEventListener('click', function(){
+    envelope.classList.toggle('open');
+  });
+
+  /* ---------- Envío RSVP a Google Sheets (Apps Script) ---------- */
+  /* TULIP: reemplazar por la URL del Apps Script deployment del cliente */
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/REEMPLAZAR_CON_TU_ID/exec';
+
+  document.getElementById('rsvpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = new FormData(this);
+    var payload = {
+      nombre: data.get('nombre'),
+      asistencia: data.get('asistencia'),
+      acompanantes: data.get('acompanantes'),
+      invitadoPor: guest || ''
+    };
+    fetch(SHEET_ENDPOINT, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(){
+      document.getElementById('rsvpMsg').textContent = currentLang==='es' ? '¡Gracias! Tu confirmación fue enviada 🌙' : 'Thank you! Your RSVP was sent 🌙';
+      launchConfetti();
+    }).catch(function(){
+      document.getElementById('rsvpMsg').textContent = currentLang==='es' ? 'Hubo un problema, intenta de nuevo.' : 'Something went wrong, try again.';
+    });
+  });
+
+  /* ---------- Confetti al confirmar (mejora nueva) ---------- */
+  function launchConfetti(){
+    if(reduceMotion) return;
+    var host = document.getElementById('confetti');
+    var colors = ['#d4af7a','#e8b4b8','#f7f3ea','#8fa893'];
+    for(var i=0;i<60;i++){
+      var p = document.createElement('div');
+      var size = Math.random()*6+4;
+      p.style.position='absolute';
+      p.style.width=size+'px';
+      p.style.height=size+'px';
+      p.style.background=colors[Math.floor(Math.random()*colors.length)];
+      p.style.left = Math.random()*100+'vw';
+      p.style.top = '-10px';
+      p.style.borderRadius = Math.random()>0.5 ? '50%' : '0';
+      p.style.opacity = '0.9';
+      p.style.transition = 'transform 2.4s ease-out, opacity 2.4s ease-out';
+      host.appendChild(p);
+      requestAnimationFrame(function(el, i){
+        return function(){
+          el.style.transform = 'translateY(' + (window.innerHeight+40) + 'px) rotate(' + (Math.random()*400) + 'deg)';
+          el.style.opacity = '0';
+        };
+      }(p, i));
+      setTimeout(function(el){ return function(){ el.remove(); }; }(p), 2600);
+    }
+  }
+
+  /* ---------- Música (YouTube audio-only) ---------- */
+  var musicBtn = document.getElementById('musicToggle');
+  var yt = document.getElementById('ytAudio');
+  var playing = false;
+  musicBtn.addEventListener('click', function(){
+    playing = !playing;
+    var cmd = playing ? 'playVideo' : 'pauseVideo';
+    yt.contentWindow.postMessage(JSON.stringify({event:'command', func:cmd, args:[]}), '*');
+    musicBtn.setAttribute('aria-pressed', String(playing));
+    musicBtn.style.opacity = playing ? '1' : '0.6';
+  });
+
+})();
+</script>
+</body>
+</html>
